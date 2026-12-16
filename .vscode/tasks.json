@@ -1,0 +1,93 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Design MAX: Start Preview",
+      "type": "process",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev",
+        "--",
+        "--hostname",
+        "127.0.0.1"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "windows": {
+        "command": "npm.cmd"
+      }
+    },
+    {
+      "label": "Design MAX: Fast Gate",
+      "type": "process",
+      "command": "npm",
+      "args": [
+        "run",
+        "verify",
+        "--",
+        "fast"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "windows": {
+        "command": "npm.cmd"
+      }
+    },
+    {
+      "label": "Design MAX: Local Gate",
+      "type": "process",
+      "command": "npm",
+      "args": [
+        "run",
+        "verify",
+        "--",
+        "local"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "windows": {
+        "command": "npm.cmd"
+      }
+    },
+    {
+      "label": "jobsettle-os: Setup Local Client",
+      "type": "process",
+      "command": "npm",
+      "args": [
+        "run",
+        "setup"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "windows": {
+        "command": "npm.cmd"
+      }
+    },
+    {
+      "label": "jobsettle-os: Next Ticket Context",
+      "type": "process",
+      "command": "npm",
+      "args": [
+        "run",
+        "ticket:context"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "windows": {
+        "command": "npm.cmd"
+      }
+    }
+  ]
+}
