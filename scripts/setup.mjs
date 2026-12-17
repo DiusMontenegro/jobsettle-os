@@ -7,13 +7,13 @@ export function setup({ root = process.cwd(), execute = command, env = process.e
   const [major, minor] = version.split('.').map(Number);
   if (major !== 22 || minor < 18) throw new Error('Node 22.18+ on 22.x required');
   const local = 'postgresql://app:app@127.0.0.1:5432/app';
-  const target = resolve(root, '.env.local');
+  const target = resolve(root, '.env');
   const template = resolve(root, '.env.example');
   // Refuse overrides rather than risk running tests against a remote database.
   for (const key of ['DATABASE_URL', 'DATABASE_URL_UNPOOLED', 'NODE_ENV', 'PORT', 'COMPOSE_FILE', 'COMPOSE_PROJECT_NAME', 'COMPOSE_ENV_FILES', 'DOCKER_HOST', 'DOCKER_CONTEXT']) {
     if (env[key] !== undefined) throw new Error(`Unset ${key} before local setup; custom environments require manual setup`);
   }
-  for (const name of ['.env', '.env.development', '.env.development.local', '.env.test', '.env.test.local', 'compose.override.yml', 'compose.override.yaml', 'docker-compose.override.yml', 'docker-compose.override.yaml', 'compose.yml', 'compose.yaml']) {
+  for (const name of ['.env.local', '.env.development', '.env.development.local', '.env.test', '.env.test.local', 'compose.override.yml', 'compose.override.yaml', 'docker-compose.override.yml', 'docker-compose.override.yaml', 'compose.yml', 'compose.yaml']) {
     if (existsSync(resolve(root, name))) throw new Error(`Custom configuration ${name}: use manual setup`);
   }
   const expected = { DATABASE_URL: local, DATABASE_URL_UNPOOLED: local, NODE_ENV: 'development', PORT: '10000' };

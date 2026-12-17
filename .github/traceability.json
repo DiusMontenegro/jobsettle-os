@@ -1,0 +1,280 @@
+{
+  "version": 1,
+  "requirements": [
+    "PRD-01-001",
+    "PRD-01-002",
+    "PRD-01-003",
+    "PRD-01-004",
+    "PRD-02-001",
+    "PRD-02-002",
+    "PRD-02-003",
+    "PRD-03-001",
+    "PRD-03-002",
+    "PRD-03-003",
+    "PRD-04-001",
+    "PRD-04-002",
+    "PRD-04-003",
+    "PRD-04-004",
+    "PRD-04-005",
+    "PRD-04-006",
+    "PRD-04-007",
+    "PRD-04-008",
+    "PRD-04-009",
+    "PRD-04-010",
+    "PRD-04-011",
+    "PRD-04-012",
+    "PRD-04-013",
+    "PRD-04-014",
+    "PRD-04-015",
+    "PRD-04-016",
+    "PRD-04-017",
+    "PRD-04-018",
+    "PRD-05-001",
+    "PRD-05-002",
+    "PRD-05-003",
+    "PRD-05-004",
+    "PRD-05-005",
+    "PRD-05-006",
+    "PRD-06-001",
+    "PRD-06-002",
+    "PRD-06-003",
+    "PRD-06-004",
+    "PRD-06-005",
+    "PRD-06-006",
+    "PRD-07-001",
+    "PRD-07-002",
+    "PRD-08-001",
+    "PRD-08-002",
+    "PRD-08-003",
+    "PRD-08-004",
+    "PRD-08-005",
+    "PRD-08-006",
+    "PRD-09-001",
+    "PRD-09-002",
+    "PRD-09-003",
+    "PRD-09-004",
+    "PRD-09-005",
+    "PRD-09-006",
+    "PRD-09-007",
+    "PRD-09-008"
+  ],
+  "tickets": [
+    {
+      "id": "T01",
+      "requirements": [
+        "PRD-03-002",
+        "PRD-03-003",
+        "PRD-06-001",
+        "PRD-06-004",
+        "PRD-07-001"
+      ],
+      "dependsOn": [],
+      "tests": [
+        "tests/demo-reset.integration.test.ts",
+        "tests/health.test.ts"
+      ],
+      "visual": false,
+      "manualOnlyReason": ""
+    },
+    {
+      "id": "T02",
+      "requirements": [
+        "PRD-02-001",
+        "PRD-02-003",
+        "PRD-03-001",
+        "PRD-09-001"
+      ],
+      "dependsOn": [
+        "T01"
+      ],
+      "tests": [
+        "tests/demo-access.integration.test.ts",
+        "tests/e2e/access.visual.spec.ts"
+      ],
+      "visual": true,
+      "manualOnlyReason": ""
+    },
+    {
+      "id": "T03",
+      "requirements": [
+        "PRD-06-002",
+        "PRD-06-003",
+        "PRD-06-005",
+        "PRD-06-006",
+        "PRD-08-002",
+        "PRD-08-005",
+        "PRD-08-006"
+      ],
+      "dependsOn": [
+        "T02"
+      ],
+      "tests": [
+        "tests/command-rules.test.ts",
+        "tests/command-replay.integration.test.ts"
+      ],
+      "visual": false,
+      "manualOnlyReason": ""
+    },
+    {
+      "id": "T04",
+      "requirements": [
+        "PRD-05-001",
+        "PRD-05-004",
+        "PRD-05-005",
+        "PRD-05-006"
+      ],
+      "dependsOn": [
+        "T02"
+      ],
+      "tests": [
+        "tests/record-list.test.ts",
+        "tests/e2e/product-shell.visual.spec.ts"
+      ],
+      "visual": true,
+      "manualOnlyReason": ""
+    },
+    {
+      "id": "T05",
+      "requirements": [
+        "PRD-04-002",
+        "PRD-04-011",
+        "PRD-04-012",
+        "PRD-08-001"
+      ],
+      "dependsOn": [
+        "T03",
+        "T04"
+      ],
+      "tests": [
+        "tests/inquiry.integration.test.ts",
+        "tests/e2e/inquiries.visual.spec.ts"
+      ],
+      "visual": true,
+      "manualOnlyReason": ""
+    },
+    {
+      "id": "T06",
+      "requirements": [
+        "PRD-04-003",
+        "PRD-04-007",
+        "PRD-04-008",
+        "PRD-04-013",
+        "PRD-04-014",
+        "PRD-04-017",
+        "PRD-07-002"
+      ],
+      "dependsOn": [
+        "T05"
+      ],
+      "tests": [
+        "tests/quotation.integration.test.ts",
+        "tests/e2e/quotations.visual.spec.ts"
+      ],
+      "visual": true,
+      "manualOnlyReason": ""
+    },
+    {
+      "id": "T07",
+      "requirements": [
+        "PRD-04-004",
+        "PRD-04-015",
+        "PRD-08-002"
+      ],
+      "dependsOn": [
+        "T06"
+      ],
+      "tests": [
+        "tests/billing.integration.test.ts",
+        "tests/e2e/jobs.visual.spec.ts"
+      ],
+      "visual": true,
+      "manualOnlyReason": ""
+    },
+    {
+      "id": "T08",
+      "requirements": [
+        "PRD-04-005",
+        "PRD-04-016",
+        "PRD-05-003",
+        "PRD-08-005",
+        "PRD-08-006"
+      ],
+      "dependsOn": [
+        "T07"
+      ],
+      "tests": [
+        "tests/payment.integration.test.ts",
+        "tests/e2e/invoices.visual.spec.ts"
+      ],
+      "visual": true,
+      "manualOnlyReason": ""
+    },
+    {
+      "id": "T09",
+      "requirements": [
+        "PRD-01-002",
+        "PRD-02-002",
+        "PRD-04-001",
+        "PRD-04-006",
+        "PRD-04-009",
+        "PRD-04-010",
+        "PRD-04-018",
+        "PRD-08-004"
+      ],
+      "dependsOn": [
+        "T08"
+      ],
+      "tests": [
+        "tests/projections.integration.test.ts",
+        "tests/e2e/overview-actions-impact.visual.spec.ts"
+      ],
+      "visual": true,
+      "manualOnlyReason": ""
+    },
+    {
+      "id": "T10",
+      "requirements": [
+        "PRD-01-001",
+        "PRD-01-003",
+        "PRD-01-004",
+        "PRD-05-002",
+        "PRD-05-003",
+        "PRD-05-004",
+        "PRD-05-005",
+        "PRD-05-006",
+        "PRD-09-002",
+        "PRD-09-003",
+        "PRD-09-006"
+      ],
+      "dependsOn": [
+        "T09"
+      ],
+      "tests": [
+        "tests/e2e/journey.spec.ts",
+        "tests/e2e/jobsettle.visual.spec.ts",
+        "tests/e2e/overview-performance.spec.ts"
+      ],
+      "visual": true,
+      "manualOnlyReason": ""
+    },
+    {
+      "id": "T11",
+      "requirements": [
+        "PRD-08-003",
+        "PRD-09-004",
+        "PRD-09-005",
+        "PRD-09-007",
+        "PRD-09-008"
+      ],
+      "dependsOn": [
+        "T10"
+      ],
+      "tests": [
+        "tests/guardrails/recovery.test.mjs",
+        "tests/e2e/journey.spec.ts"
+      ],
+      "visual": false,
+      "manualOnlyReason": ""
+    }
+  ]
+}

@@ -6,6 +6,13 @@ Jobsettle OS is a client project derived from Certified APEX V4.1 MAHORAGA
 Northline Mechanical. The infrastructure and starter history below describe
 the inherited foundation, not completed client features.
 
+**This client checkout:** use one ignored `.env` file. Set `DATABASE_URL` to
+the pooled Neon connection and `DATABASE_URL_UNPOOLED` to its direct counterpart.
+Use `sslmode=verify-full` with no additional URL parameters. With dependencies
+installed and the project’s Node 22 runtime selected, start with `npm run dev`.
+No Compose database is needed for this Neon configuration. The local-Compose
+setup shortcut below is for a fresh starter; it is not the client startup command.
+
 A single Render web service: Next.js handles HTTP, calls a local Python process over JSON stdio, and queries PostgreSQL through a small shared pool. The only public application endpoint is `GET /api/health`. A synthetic development-only `/design-max-fixture` supports browser verification and returns 404 in production. There is intentionally no client homepage, business schema, ORM, or auth provider.
 
 ## V4 to 4.1.0: changes, upgrade and rollback
@@ -62,12 +69,12 @@ Prerequisites: Git, **Node 22.18+** (22.x), npm, [uv](https://docs.astral.sh/uv/
    npm ci
    npx playwright install chromium
    uv sync --project python-workers --locked --dev --python 3.12
-   node -e "const fs = require('node:fs'); fs.copyFileSync('.env.example', '.env.local', fs.constants.COPYFILE_EXCL)"
+   node -e "const fs = require('node:fs'); fs.copyFileSync('.env.example', '.env', fs.constants.COPYFILE_EXCL)"
    ```
 
    The same command works in PowerShell and POSIX shells. `EEXIST` means your existing environment was preserved; review it rather than replacing it. uv selects or installs Python 3.12 and creates `python-workers/.venv`; no activation is needed.
 
-2. **Choose a database.** For Neon, create the client's project, open **Connect**, select the database and role, enable **Connection pooling**, and copy the PostgreSQL URL into `DATABASE_URL` in `.env.local`. Follow the [database URL requirements](#database-url-requirements) below. Use separate development and production credentials. For local-only development instead, leave the example URL unchanged and run:
+2. **Choose a database.** For Neon, set `DATABASE_URL` in `.env` to the pooled URL and `DATABASE_URL_UNPOOLED` to its direct counterpart. Follow the [database URL requirements](#database-url-requirements) below. Use separate development and production credentials. For local-only development instead, leave the example URL unchanged and run:
 
    ```sh
    docker compose up -d --wait db

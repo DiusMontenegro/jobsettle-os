@@ -13,12 +13,13 @@ test('setup installs both locks, browser, DB and full Local Gate in order; repea
   const {root, calls, options} = setupFixture(t); setup(options);
   const commands = calls.map(([name, args]) => [name, ...args].join(' '));
   assert.deepEqual(commands.slice(-5), ['npm ci --no-audit --no-fund', 'uv sync --project python-workers --locked --dev --python 3.12', 'npm exec --offline -- playwright install chromium', 'docker compose -f docker-compose.yml up -d --wait db', 'npm run verify -- local']);
-  const original = readFileSync(join(root, '.env.local'), 'utf8'); setup(options); assert.equal(readFileSync(join(root, '.env.local'), 'utf8'), original);
+  const original = readFileSync(join(root, '.env'), 'utf8'); setup(options); assert.equal(readFileSync(join(root, '.env'), 'utf8'), original);
 });
 test('setup refuses custom env and old Node before any commands', t => {
   const {root, calls, options} = setupFixture(t); assert.throws(() => setup({...options, version:'22.16.0'}), /Node/);
   assert.throws(() => setup({...options, env:{DATABASE_URL:'custom'}}), /Unset/);
-  writeFileSync(join(root,'.env.local'),'custom'); assert.throws(() => setup(options), /Custom environment/); assert.equal(calls.length,0); assert.equal(readFileSync(join(root,'.env.local'),'utf8'),'custom');
+  writeFileSync(join(root,'.env'),'custom'); assert.throws(() => setup(options), /Custom environment/); assert.equal(calls.length,0); assert.equal(readFileSync(join(root,'.env'),'utf8'),'custom');
+  writeFileSync(join(root,'.env.local'),'override'); assert.throws(() => setup(options), /Custom configuration \.env\.local/); assert.equal(calls.length,0);
 });
 test('setup stops on failed dependency command', t => {
   const {options, calls} = setupFixture(t); assert.throws(() => setup({...options, execute:(name) => {calls.push(name); if(name==='npm') throw Error('install failed');}}), /install failed/); assert.equal(calls.at(-1),'npm'); assert.equal(calls.filter(x=>x==='npm').length,1);
